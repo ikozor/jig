@@ -95,7 +95,7 @@ Jig bakes the hard and dangerous parts into the framework, so a non-developer's 
 | Queries / migrations | sqlc, goose |
 | Templates | templ |
 | Styling | Tailwind CSS (standalone binary) |
-| Client code | TypeScript bundled by embedded esbuild; htmx optional (`allowEval = false`). No Alpine.js (it needs `unsafe-eval`, which conflicts with a strict CSP). |
+| Client code | TypeScript bundled by embedded esbuild; htmx optional (`allowEval = false`) |
 | Images | gen2brain/webp, gen2brain/heic (memory-capped, with timeouts) |
 | Browser checks | Headless Chromium via chromedp or rod (downloaded and pinned by `jig`) |
 | Hosting | DigitalOcean App Platform (Dockerfile build), Managed PostgreSQL, Spaces |
