@@ -1,0 +1,11 @@
+# sqlc config for the framework's own queries on the jig schema.
+version: "2"
+sql:
+  - engine: postgresql
+    schema: internal/migrations/sql
+    queries: internal/store/queries
+    gen:
+      go:
+        package: store
+        out: internal/store
+        sql_package: pgx/v5

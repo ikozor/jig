@@ -80,7 +80,7 @@ Jig bakes the hard and dangerous parts into the framework, so a non-developer's 
 
 - **Framework module:** the Go module every site imports.
 - **`jig` CLI:** a single binary; installs its own toolchain.
-- **Starter template:** what `jig init` copies (MIT or 0BSD licensed).
+- **Starter template:** what `jig init` copies.
 - **Jig MCP server:** exposes checks, framework docs and project status as agent tools.
 - **Install page:** step-by-step setup for a non-developer.
 - **Optional:** a reusable GitHub Actions workflow hosted in the Jig repo.
@@ -442,7 +442,7 @@ A failure at any step leaves the previous version running.
 
 - **Semantic versioning** from day 1. Jig stays on `0.x` until the core schema has proven itself on the first sites.
 - **Breaking changes** explicitly include changes to core table structure and to primitive signatures. Breaking releases ship upgrade notes written for agents, which `jig upgrade` surfaces.
-- **License:** the framework is Apache 2.0. The starter template is MIT or 0BSD, so each business's site code has no obligations.
+- **License:** the framework is Apache 2.0. The starter template ships without a license file, and `jig init` adds none to sites.
 
 ## 17. Validation plan
 

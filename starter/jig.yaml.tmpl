@@ -1,0 +1,19 @@
+business:
+  name: {{.BusinessName}}
+  timezone: {{.Timezone}}
+statuses:
+  orders:
+    - { name: New,       meaning: new }
+    - { name: Confirmed, meaning: active }
+    - { name: Completed, meaning: done }
+    - { name: Cancelled, meaning: cancelled }
+  bookings:
+    - { name: Requested, meaning: new }
+    - { name: Confirmed, meaning: active }
+    - { name: Completed, meaning: done }
+    - { name: Cancelled, meaning: cancelled }
+  inquiries:
+    - { name: New,     meaning: new }
+    - { name: Replied, meaning: done }
+    - { name: Closed,  meaning: cancelled }
+booking_resources: []

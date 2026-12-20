@@ -1,0 +1,13 @@
+package main
+
+import (
+	"log"
+
+	"github.com/ikozor/jig"
+)
+
+func main() {
+	if err := jig.Run(jig.Site{}); err != nil {
+		log.Fatal(err)
+	}
+}
