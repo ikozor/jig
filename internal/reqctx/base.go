@@ -3,6 +3,8 @@ package reqctx
 import (
 	"context"
 	"errors"
+
+	"github.com/a-h/templ"
 )
 
 var ErrNotImplemented = errors.New("jig: not implemented")
@@ -27,6 +29,9 @@ func (b *Base) Query(name string) string { return "" }
 
 // Text responds with a plain-text body.
 func (b *Base) Text(status int, body string) error { return ErrNotImplemented }
+
+// Render responds with a templ component, such as a page.
+func (b *Base) Render(status int, component templ.Component) error { return ErrNotImplemented }
 
 // Redirect responds with a redirect to a path on this site.
 func (b *Base) Redirect(path string) error { return ErrNotImplemented }

@@ -80,12 +80,21 @@ Decided:
       `Ctx` (sections 3, 4, 6); there is no separate `Handle` type.
 - [x] A returned error means a server error: 500 page and error alert.
 
+- [x] **`Ctx` stays barebones.** Methods are added only when the example site
+      needs them. Current stubs: `Context`, `Param`, `Query`, `Text`,
+      `Render`, `Redirect`, `NotFound`.
+- [x] **Rendering:** `c.Render(status, component)` takes a `templ.Component`.
+- [x] **Static files are served by the framework only.** Sites never register
+      static routes. Files live in `web/static/` and are served under `/_jig/`.
+
 Still open:
-- [ ] The `Ctx` method list. Provisional stubs: `Context`, `Param`, `Query`,
-      `Text`, `Redirect`, `NotFound`.
-- [ ] Rendering: how a handler returns a templ page, a redirect, a 404 or a
-      validation error.
-- [ ] Static assets.
+- [ ] How templates link to static files (e.g. a `ui.Asset` helper returning a
+      content-hashed URL).
+- [ ] Where built CSS and JavaScript go.
+- [ ] How the static files reach the framework (likely the same `//go:embed`
+      as `jig.yaml`).
+- [ ] Refusing or locking down risky file types in `web/static/` (later).
+- [ ] How a handler returns a validation error (with section 4).
 
 ## 3. Public reads
 
