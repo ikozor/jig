@@ -1,0 +1,15 @@
+# Example site: an event venue (DESIGN §7.4).
+business:
+  name: Hidden Palace
+  timezone: America/Los_Angeles
+statuses:
+  bookings:
+    - { name: Tour requested, meaning: new }
+    - { name: Tour scheduled, meaning: active }
+    - { name: Contract sent,  meaning: active }
+    - { name: Booked,         meaning: active }
+    - { name: Event done,     meaning: done }
+    - { name: Cancelled,      meaning: cancelled }
+booking_resources:
+  - { key: indoor, name: Indoor venue }
+  - { key: tent,   name: Outdoor tent }

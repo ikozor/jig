@@ -1,10 +1,9 @@
 // Package admin is the route group for logged-in admins (DESIGN §8.1, §8.3).
 //
-// Every route here requires an authenticated admin session, and routes can be
-// marked owner-only. Handlers receive the full data Handle. Site code also
-// registers standalone app tables here as Resources to get the built-in list,
-// detail, create, edit, status and CSV export screens.
+// Admin routes are served under /admin: a site registers "GET /vendors" and
+// it is served at /admin/vendors. Every route requires an authenticated admin
+// session, and routes registered with OwnerOnly also require the owner role.
+// Handlers receive a Ctx with full data access.
 //
-// Site code never implements admin login, sessions or admin routing; those
-// live in internal/auth, internal/session and internal/server.
+// Site code never implements admin login, sessions or admin routing.
 package admin

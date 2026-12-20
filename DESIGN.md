@@ -198,6 +198,8 @@ These are the building blocks agents use. Names are illustrative; the exact API 
 
 All routes are registered in one of two groups. There's no other way to add a route.
 
+A site registers its routes on a builder: `site := jig.New(files)`, then `site.Public(...)` and `site.Admin(...)`, then `site.Run()`. Admin routes are served under `/admin`. Handlers receive a context for their group (`*public.Ctx` or `*admin.Ctx`), never the raw request or response writer.
+
 - **`public`:** reachable by anyone. Handlers receive a **public data handle** that can only:
   - read public data: active products, open booking slots, and `app` queries marked `-- @public` that are `SELECT`s
   - create core records through the public-write primitive (§8.2)

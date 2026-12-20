@@ -1,9 +1,17 @@
 package public
 
-// Router registers routes in the public group.
-type Router struct{}
+import "github.com/ikozor/jig/internal/reqctx"
 
-// Handle is the data access given to public handlers. It is insert-only:
-// it can read public data and create core records through the public-write
-// primitive, and nothing else.
-type Handle struct{}
+type base = reqctx.Base
+
+// Ctx is what a public handler gets for one request: request and response
+// methods, plus the public data methods (read public data, create core
+// records). It never exposes the raw request, response writer or database.
+type Ctx struct {
+	base
+}
+
+// HandlerFunc handles a public route. Returning an error renders the site's
+// error page and alerts the admins; use methods such as NotFound for
+// expected outcomes.
+type HandlerFunc func(c *Ctx) error
